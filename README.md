@@ -9,7 +9,9 @@ The sibling of
 [`@le-space/orbitdb-identity-provider-webauthn-did`](https://github.com/Le-Space/orbitdb-identity-provider-webauthn-did),
 which does the same with a passkey.
 
-**Status:** not published yet; 0.1.0 is next.
+```sh
+npm install @le-space/orbitdb-identity-provider-nostr
+```
 
 ## How it works
 
@@ -95,7 +97,8 @@ const orbitdb = await createOrbitDB({
 For tests, `@le-space/orbitdb-identity-provider-nostr/testing` exports `createSoftwareSigner()`, a
 NIP-07 signer in software that approves every request.
 
-The kind 26701 is not registered yet and may change before the first release.
+The statement's kind, 26701, and its format are fixed since 0.1.0: entries are verified again
+whenever a peer syncs them, so every identity signed with them has to keep verifying.
 
 ## Security
 

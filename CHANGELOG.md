@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
+
+The first release. The statement format (kind 26701, version `orbitdb-nostr-identity:1`) is
+fixed from here on: identities signed with it verify in every later version.
 
 ### Added
 
