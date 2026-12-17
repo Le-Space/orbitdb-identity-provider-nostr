@@ -1,5 +1,11 @@
 # Security Policy
 
+## Supported versions
+
+| Version | Supported |
+| ------- | --------- |
+| 0.1.x   | Yes       |
+
 ## Reporting a vulnerability
 
 Please do not report security vulnerabilities through public GitHub issues. Report them by email

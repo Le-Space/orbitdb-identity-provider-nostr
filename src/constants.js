@@ -3,8 +3,8 @@ export const IDENTITY_TYPE = 'nostr';
 
 /**
  * The kind of the statement the extension signs. Ephemeral range (20000–29999), so a relay that
- * receives one by mistake does not keep it. Not yet registered in nostr-protocol/registry-of-kinds;
- * it can change until the first release.
+ * receives one by mistake does not keep it. Fixed since 0.1.0: identities signed with it have to
+ * verify for as long as their entries are synced.
  */
 export const NOSTR_IDENTITY_KIND = 26701;
 

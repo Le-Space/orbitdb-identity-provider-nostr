@@ -1,6 +1,6 @@
 /** The identity type OrbitDB stores in `identity.type`. */
 export const IDENTITY_TYPE: 'nostr';
-/** The kind of the statement the extension signs (ephemeral range; provisional until registered). */
+/** The kind of the statement the extension signs (26701, ephemeral range; fixed since 0.1.0). */
 export const NOSTR_IDENTITY_KIND: number;
 /** The `v` tag of the statement. */
 export const STATEMENT_VERSION: 'orbitdb-nostr-identity:1';
