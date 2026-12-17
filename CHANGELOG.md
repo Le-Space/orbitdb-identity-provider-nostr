@@ -7,3 +7,10 @@
 - Verification of Nostr identities: `configureNostrIdentity`, `verifyNostrIdentity`,
   `checkNostrIdentity`, the statement format (`buildStatement`, kind 26701, version
   `orbitdb-nostr-identity:1`) and `did:nostr` ids with their `npub` display form.
+- `OrbitDBNostrIdentityProviderFunction`: the OrbitDB identity provider. It asks a NIP-07
+  extension for the public key and one signed statement, checks the statement before returning
+  it, and fails with a clear message on a refusal, no answer, a switched account or a changed
+  statement.
+- `detectNostrSigner`: whether an extension is in the page, without asking it anything.
+- `./testing`: `createSoftwareSigner`, a NIP-07 signer in software for tests.
+- Type declarations.

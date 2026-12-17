@@ -4,11 +4,20 @@
   "description": "Nostr (NIP-07) identity provider for OrbitDB: a browser's device key writes on behalf of a Nostr key, checked by every peer",
   "type": "module",
   "main": "src/index.js",
+  "types": "types/index.d.ts",
   "exports": {
-    ".": "./src/index.js"
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./testing": {
+      "types": "./types/testing.d.ts",
+      "import": "./src/testing.js"
+    }
   },
   "files": [
     "src",
+    "types",
     "SECURITY.md",
     "CHANGELOG.md"
   ],
@@ -20,7 +29,8 @@
     "test": "node --test",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p tsconfig.json"
   },
   "keywords": [
     "orbitdb",
@@ -46,7 +56,20 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@helia/bitswap": "^4.0.22",
+    "@helia/libp2p": "^2.2.0",
+    "@ipld/dag-cbor": "^10.0.2",
+    "@libp2p/gossipsub": "^17.2.7",
+    "@libp2p/identify": "^4.1.21",
+    "@libp2p/noise": "^17.0.13",
+    "@libp2p/websockets": "^10.1.29",
+    "@libp2p/yamux": "^8.0.13",
+    "@orbitdb/core": "4.0.4",
+    "blockstore-core": "^7.0.1",
+    "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
-    "prettier": "^3.10.3"
+    "helia": "^7.2.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2"
   }
 }
