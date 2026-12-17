@@ -1,0 +1,52 @@
+{
+  "name": "@le-space/orbitdb-identity-provider-nostr",
+  "version": "0.0.0",
+  "description": "Nostr (NIP-07) identity provider for OrbitDB: a browser's device key writes on behalf of a Nostr key, checked by every peer",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "keywords": [
+    "orbitdb",
+    "identity",
+    "nostr",
+    "nip-07",
+    "did:nostr",
+    "bip-340",
+    "schnorr"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Le-Space/orbitdb-identity-provider-nostr.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Le-Space/orbitdb-identity-provider-nostr/issues"
+  },
+  "homepage": "https://github.com/Le-Space/orbitdb-identity-provider-nostr#readme",
+  "packageManager": "pnpm@10.33.0",
+  "dependencies": {
+    "@noble/curves": "^2.0.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3"
+  }
+}
