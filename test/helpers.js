@@ -1,33 +1,16 @@
 // Test stand-ins. They sign with the same @noble/curves the package verifies with, so the tests
 // bring in no other dependency.
-import { schnorr, secp256k1 } from '@noble/curves/secp256k1.js';
-import { getEventHash } from '../src/event.js';
-import { fromHex, toHex } from '../src/hex.js';
+import { secp256k1 } from '@noble/curves/secp256k1.js';
+import { toHex } from '../src/hex.js';
 import { idFromPubkey } from '../src/id.js';
 import { buildStatement } from '../src/statement.js';
+import { createSoftwareSigner } from '../src/testing.js';
 
 export const APP = 'pad.le-space.de';
 export const ONLY_PAD = { apps: [APP] };
 
-/**
- * A software NIP-07 signer: signs whatever event it is handed, like an extension whose user
- * approved the request.
- */
-export function softwareSigner() {
-  const secretKey = schnorr.utils.randomSecretKey();
-  const pubkey = toHex(schnorr.getPublicKey(secretKey));
-  return {
-    pubkey,
-    async getPublicKey() {
-      return pubkey;
-    },
-    async signEvent(template) {
-      const event = { ...template, pubkey };
-      const id = await getEventHash(event);
-      return { ...event, id, sig: toHex(schnorr.sign(fromHex(id), secretKey)) };
-    },
-  };
-}
+/** A software NIP-07 signer: signs whatever it is handed, like an approving extension. */
+export const softwareSigner = () => createSoftwareSigner();
 
 /** A device key like OrbitDB's keystore key: secp256k1, and its DER signature of the id in hex. */
 export function deviceKey() {

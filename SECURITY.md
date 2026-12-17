@@ -52,3 +52,16 @@ BIP-340 Schnorr verification: WebCrypto has no secp256k1. It is declared with th
 `@libp2p/crypto` uses, so an OrbitDB app resolves it to the copy it already has, and it is imported
 in one module (`src/schnorr.js`), for verification only. Everything else (SHA-256 for event ids)
 uses WebCrypto.
+
+The `./testing` export (`src/testing.js`) signs with the same library, for tests. Nothing else in
+the package imports it, and a test checks that the main entry point's browser bundle does not
+contain it.
+
+## For apps
+
+- Keep the device key in memory (an OrbitDB `KeyStore` on `MemoryStorage`). A key on disk writes
+  as the person without asking.
+- Accept only your own host name(s) in `configureNostrIdentity`. A relay accepts any app: it only
+  decides what to keep, and every app checks again.
+- Do not load libraries that put a `window.nostr` of their own into the page (nostr-login,
+  window.nostr.js): `detectNostrSigner` and the provider would talk to them.

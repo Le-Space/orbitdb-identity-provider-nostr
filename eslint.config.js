@@ -8,8 +8,11 @@ export default [
       ecmaVersion: 2022,
       sourceType: 'module',
       globals: {
+        clearTimeout: 'readonly',
+        console: 'readonly',
         crypto: 'readonly',
         globalThis: 'readonly',
+        setTimeout: 'readonly',
         TextEncoder: 'readonly',
         URL: 'readonly',
         structuredClone: 'readonly',

@@ -38,6 +38,11 @@ function normalisePolicy({ apps, anyApp = false } = {}) {
   return { apps: [...apps], anyApp: false };
 }
 
+/** Whether `configureNostrIdentity` has been called in this module instance. */
+export function isNostrIdentityConfigured() {
+  return accepted !== null;
+}
+
 const refuse = (reason) => ({ valid: false, reason });
 
 /**
@@ -68,7 +73,18 @@ export async function checkNostrIdentity(identity, options) {
   }
   const data = publicKey + signatures.id;
 
-  const statement = signatures.publicKey;
+  return checkStatement(signatures.publicKey, { pubkey, data, policy });
+}
+
+/**
+ * The provider's part of the check, for a statement already taken out of an identity document:
+ * `statement` is the signed event as JSON, `pubkey` the key the id names, `data` what OrbitDB
+ * handed to `signIdentity`. The provider runs it on its own statement before returning it.
+ *
+ * @param {unknown} statement
+ * @param {{ pubkey: string, data: string, policy: { apps: string[], anyApp: boolean } }} expected
+ */
+export async function checkStatement(statement, { pubkey, data, policy }) {
   if (typeof statement !== 'string' || statement.length > MAX_STATEMENT_LENGTH) {
     return refuse('statement is missing or too long');
   }
