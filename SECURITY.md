@@ -6,6 +6,18 @@
 | ------- | --------- |
 | 0.1.x   | Yes       |
 
+## Review status
+
+No one outside the project has reviewed this package, and it has had no formal audit. Review it
+before you rely on it.
+
+What it checks is covered by tests, each refusal with its reason: the BIP-340 test vectors; a
+signature the same key made for something else (another kind or content, also relabelled after
+signing, a kind-1 note and a NIP-42 authentication event carrying the same data); a statement for
+another app, another device key or another Nostr key; and damaged or reshaped statements (a changed
+signature or id, extra fields or tags, another format version). Two OrbitDB peers in the test suite
+replicate under a Nostr identity and refuse one obtained for another app.
+
 ## Reporting a vulnerability
 
 Please do not report security vulnerabilities through public GitHub issues. Report them by email

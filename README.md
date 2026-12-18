@@ -1,5 +1,7 @@
 # orbitdb-identity-provider-nostr
 
+⚠️ **Security**: Experimental release. No formal audit. Use only after your own review.
+
 An [OrbitDB](https://github.com/orbitdb/orbitdb) identity provider for Nostr keys held in a
 [NIP-07](https://github.com/nostr-protocol/nips/blob/master/07.md) browser extension (Alby, nos2x,
 …). The extension signs one statement that lets a browser's own OrbitDB key write on behalf of the

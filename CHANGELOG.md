@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+### Documentation
+
+- The README says up front that this is an experimental release with no formal audit, and
+  SECURITY.md says that no one outside the project has reviewed it, and what the tests cover.
+
 ## 0.1.0
 
 The first release. The statement format (kind 26701, version `orbitdb-nostr-identity:1`) is

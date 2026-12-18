@@ -1,6 +1,6 @@
 {
   "name": "@le-space/orbitdb-identity-provider-nostr",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Nostr (NIP-07) identity provider for OrbitDB: a browser's device key writes on behalf of a Nostr key, checked by every peer",
   "type": "module",
   "main": "src/index.js",
